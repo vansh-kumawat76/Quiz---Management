@@ -1,0 +1,48 @@
+import { NavLink } from "react-router-dom";
+
+const links = [
+    { to: "/", label: "Dashboard", icon: "📊", end: true },
+    { to: "/create-question", label: "Create Question", icon: "➕" },
+    { to: "/questions", label: "Manage Questions", icon: "📝" },
+];
+
+function Sidebar() {
+    const linkClass = ({ isActive }) =>
+        `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+            isActive
+                ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-600/30"
+                : "text-slate-400 hover:translate-x-1 hover:bg-slate-800 hover:text-white"
+        }`;
+
+    return (
+        <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900 p-5">
+            {/* Logo */}
+            <div className="mb-8 flex items-center gap-3 border-b border-slate-800 pb-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-xl font-bold text-white">
+                    Q
+                </div>
+                <div>
+                    <h2 className="text-lg font-bold text-white">Quiz Admin</h2>
+                    <p className="text-xs text-slate-500">Control Panel</p>
+                </div>
+            </div>
+
+            {/* Links: scroll hoga, scrollbar nahi dikhega */}
+            <nav className="min-h-0 flex-1 space-y-2 overflow-y-auto overflow-x-hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {links.map((link) => (
+                    <NavLink
+                        key={link.to}
+                        to={link.to}
+                        end={link.end}
+                        className={linkClass}
+                    >
+                        <span className="text-lg">{link.icon}</span>
+                        {link.label}
+                    </NavLink>
+                ))}
+            </nav>
+        </aside>
+    );
+}
+
+export default Sidebar;
