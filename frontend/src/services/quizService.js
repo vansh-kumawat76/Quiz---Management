@@ -73,3 +73,9 @@ export const unpublishQuizSet = async (id) => {
     const response = await api.put(`/quiz-set/unpublish/${id}`);
     return response.data;
 };
+
+// Get Quiz Performance Reports
+export const getQuizPerformanceReports = async () => {
+    const response = await api.get("/quiz-set/performance-reports");
+    return response.data;
+};

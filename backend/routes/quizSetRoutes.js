@@ -11,7 +11,10 @@ const {
     unpublishQuizSet
 } = require("../Controller/quizSetController");
 
-const { getQuizStatistics } = require("../Controller/quizStatsController");
+const {
+    getQuizStatistics,
+    getQuizPerformanceReports
+} = require("../Controller/quizStatsController");
 
 const authMiddleware = require("../middleware/auth");
 const hasPermission = require("../middleware/permissionMiddleware");
@@ -71,6 +74,14 @@ router.get(
     authMiddleware,
     hasPermission(PERMISSIONS.Question_read),
     getQuizStatistics
+);
+
+// Quiz Performance Reports
+router.get(
+    "/performance-reports",
+    authMiddleware,
+    hasPermission(PERMISSIONS.Question_read),
+    getQuizPerformanceReports
 );
 
 module.exports = router;
